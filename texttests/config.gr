@@ -1,0 +1,9 @@
+full_name:Gilded Rose Refactoring Kata
+
+view_program:code
+diff_program:code
+
+executable:${TEXTTEST_HOME}/python/texttest_fixture.py
+interpreter:python3
+
+filename_convention_scheme:standard
