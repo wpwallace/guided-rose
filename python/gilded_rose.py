@@ -59,6 +59,3 @@ def _update_quality_and_update_sell_in_of_any_kind_of_item(item):
                         item.quality = item.quality - 1
             else:
                 item.quality = item.quality - item.quality
-        else:
-            if item.quality < 50:
-                item.quality = item.quality + 1
