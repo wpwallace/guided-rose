@@ -36,15 +36,16 @@ def _update_quality_and_update_sell_in_of_aged_brie(item):
 def _update_quality_and_update_sell_in_of_backstage_passes(item):
     min_quality = 0
     max_quality = 50
-    if 11 <= item.sell_in:
-        quality_adjustment = 1
-    elif 6 <= item.sell_in < 11:
-        quality_adjustment = 2
-    elif 1 <= item.sell_in < 6:
-        quality_adjustment = 3
-    elif item.sell_in < 1:
-        quality_adjustment = -item.quality
-    item.quality = min(max(min_quality, item.quality + quality_adjustment), max_quality)
+    def _quality_adjustment(item):
+        if 11 <= item.sell_in:
+            return 1
+        elif 6 <= item.sell_in < 11:
+            return 2
+        elif 1 <= item.sell_in < 6:
+            return 3
+        elif item.sell_in < 1:
+            return -item.quality
+    item.quality = min(max(min_quality, item.quality + _quality_adjustment(item)), max_quality)
     item.sell_in = item.sell_in - 1
 
 def _update_quality_and_update_sell_in_of_sulfuras(item):
