@@ -50,7 +50,12 @@ def _update_quality_and_update_sell_in_of_backstage_passes(item):
     item.sell_in = item.sell_in - 1
 
 def _update_quality_and_update_sell_in_of_sulfuras(item):
-    pass
+    def _quality_adjustment(item):
+        return 0
+    min_quality = 80
+    max_quality = 80
+    item.quality = min(max(min_quality, item.quality + _quality_adjustment(item)), max_quality)
+    item.sell_in = item.sell_in - 0
 
 def _update_quality_and_update_sell_in_of_normal_items(item):
     def _quality_adjustment(item):
