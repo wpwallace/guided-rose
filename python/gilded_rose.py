@@ -11,7 +11,7 @@ class GildedRose(object):
             elif item.name == "Sulfuras, Hand of Ragnaros":
                 _update_quality_and_update_sell_in_of_sulfuras(item)
             else:
-                _update_quality_and_update_sell_in_of_any_kind_of_item(item)
+                _update_quality_and_update_sell_in_of_normal_items(item)
 
 
 class Item:
@@ -44,7 +44,7 @@ def _update_quality_and_update_sell_in_of_backstage_passes(item):
 def _update_quality_and_update_sell_in_of_sulfuras(item):
     pass
 
-def _update_quality_and_update_sell_in_of_any_kind_of_item(item):
+def _update_quality_and_update_sell_in_of_normal_items(item):
     if item.sell_in < 1:
         item.quality = max(0, item.quality - 2)
     else:
