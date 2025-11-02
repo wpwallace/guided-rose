@@ -33,13 +33,14 @@ def _update_quality_and_update_sell_in_of_aged_brie(item):
 
 def _update_quality_and_update_sell_in_of_backstage_passes(item):
     if 11 <= item.sell_in:
-        item.quality = min(50, item.quality + 1)
+        quality_adjustment = 1
     elif 6 <= item.sell_in < 11:
-        item.quality = min(50, item.quality + 2)
+        quality_adjustment = 2
     elif 1 <= item.sell_in < 6:
-        item.quality = min(50, item.quality + 3)
+        quality_adjustment = 3
     elif item.sell_in < 1:
-        item.quality = 0
+        quality_adjustment = -item.quality
+    item.quality = min(50, item.quality + quality_adjustment)
     item.sell_in = item.sell_in - 1
 
 def _update_quality_and_update_sell_in_of_sulfuras(item):
