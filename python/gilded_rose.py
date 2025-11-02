@@ -46,8 +46,7 @@ def _update_quality_and_update_sell_in_of_sulfuras(item):
 
 def _update_quality_and_update_sell_in_of_any_kind_of_item(item):
     if item.quality > 0:
-        if item.name != "Sulfuras, Hand of Ragnaros":
-            item.quality = item.quality - 1
+        item.quality = item.quality - 1
     if item.name != "Sulfuras, Hand of Ragnaros":
         item.sell_in = item.sell_in - 1
     if item.sell_in < 0:
