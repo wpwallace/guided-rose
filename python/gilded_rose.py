@@ -24,14 +24,18 @@ class Item:
         return "%s, %s, %s" % (self.name, self.sell_in, self.quality)
 
 def _update_quality_and_update_sell_in_of_aged_brie(item):
+    min_quality = 0
+    max_quality = 50
     if item.sell_in < 1:
         quality_adjustment = 2
     else:
         quality_adjustment = 1
-    item.quality = min(50, item.quality + quality_adjustment)
+    item.quality = min(max(min_quality, item.quality + quality_adjustment), max_quality)
     item.sell_in = item.sell_in - 1
 
 def _update_quality_and_update_sell_in_of_backstage_passes(item):
+    min_quality = 0
+    max_quality = 50
     if 11 <= item.sell_in:
         quality_adjustment = 1
     elif 6 <= item.sell_in < 11:
@@ -40,16 +44,18 @@ def _update_quality_and_update_sell_in_of_backstage_passes(item):
         quality_adjustment = 3
     elif item.sell_in < 1:
         quality_adjustment = -item.quality
-    item.quality = min(50, item.quality + quality_adjustment)
+    item.quality = min(max(min_quality, item.quality + quality_adjustment), max_quality)
     item.sell_in = item.sell_in - 1
 
 def _update_quality_and_update_sell_in_of_sulfuras(item):
     pass
 
 def _update_quality_and_update_sell_in_of_normal_items(item):
+    min_quality = 0
+    max_quality = 50
     if item.sell_in < 1:
         quality_adjustment = -2
     else:
         quality_adjustment = -1
-    item.quality = max(0, item.quality + quality_adjustment)
+    item.quality = min(max(min_quality, item.quality + quality_adjustment), max_quality)
     item.sell_in = item.sell_in - 1
