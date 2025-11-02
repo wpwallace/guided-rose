@@ -20,11 +20,9 @@ class Item:
         return "%s, %s, %s" % (self.name, self.sell_in, self.quality)
 
 def _update_quality_and_update_sell_in_of_aged_brie(item):
-    if item.quality < 50:
-        item.quality = item.quality + 1
+    item.quality = min(50, item.quality + 1)
     if item.sell_in < 1:
-        if item.quality < 50:
-            item.quality = item.quality + 1
+        item.quality = min(50, item.quality + 1)
     item.sell_in = item.sell_in - 1
 
 
