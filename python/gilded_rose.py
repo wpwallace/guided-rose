@@ -7,7 +7,9 @@ class GildedRose(object):
             if item.name == "Aged Brie":
                 _update_quality_and_update_sell_in_of_aged_brie(item)
             elif item.name == "Backstage passes to a TAFKAL80ETC concert":
-                _update_quality_and_update_sell_in_of_backstage_passes(item)
+                new_quality, new_sell_in = _calculate_new_quality_and_new_sell_in_of_backstage_passes(item)
+                item.quality = new_quality
+                item.sell_in = new_sell_in
             elif item.name == "Sulfuras, Hand of Ragnaros":
                 new_quality, new_sell_in = _calculate_new_quality_and_new_sell_in_of_sulfuras(item)
                 item.quality = new_quality
@@ -39,7 +41,7 @@ def _update_quality_and_update_sell_in_of_aged_brie(item):
     item.quality = min(max(min_quality, item.quality + _quality_adjustment(item)), max_quality)
     item.sell_in = item.sell_in + sell_in_adjustment
 
-def _update_quality_and_update_sell_in_of_backstage_passes(item):
+def _calculate_new_quality_and_new_sell_in_of_backstage_passes(item):
     def _quality_adjustment(item):
         if 11 <= item.sell_in:
             return 1
@@ -52,8 +54,10 @@ def _update_quality_and_update_sell_in_of_backstage_passes(item):
     min_quality = 0
     max_quality = 50
     sell_in_adjustment = -1
-    item.quality = min(max(min_quality, item.quality + _quality_adjustment(item)), max_quality)
-    item.sell_in = item.sell_in + sell_in_adjustment
+    return (
+        min(max(min_quality, item.quality + _quality_adjustment(item)), max_quality),
+        item.sell_in + sell_in_adjustment
+    )
 
 def _calculate_new_quality_and_new_sell_in_of_sulfuras(item):
     def _quality_adjustment(item):
