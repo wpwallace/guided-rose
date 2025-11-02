@@ -42,10 +42,6 @@ def _update_quality_and_update_sell_in_of_backstage_passes(item):
     item.sell_in = item.sell_in - 1
 
 def _update_quality_and_update_sell_in_of_sulfuras(item):
-    if item.name != "Aged Brie" and item.name != "Backstage passes to a TAFKAL80ETC concert":
-        if item.quality > 0:
-            if item.name != "Sulfuras, Hand of Ragnaros":
-                item.quality = item.quality - 1
     if item.name != "Sulfuras, Hand of Ragnaros":
         item.sell_in = item.sell_in - 1
     if item.sell_in < 0:
