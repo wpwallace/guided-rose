@@ -25,9 +25,10 @@ class Item:
 
 def _update_quality_and_update_sell_in_of_aged_brie(item):
     if item.sell_in < 1:
-        item.quality = min(50, item.quality + 2)
+        quality_adjustment = 2
     else:
-        item.quality = min(50, item.quality + 1)
+        quality_adjustment = 1
+    item.quality = min(50, item.quality + quality_adjustment)
     item.sell_in = item.sell_in - 1
 
 def _update_quality_and_update_sell_in_of_backstage_passes(item):
