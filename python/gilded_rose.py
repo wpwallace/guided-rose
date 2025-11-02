@@ -11,7 +11,9 @@ class GildedRose(object):
             elif item.name == "Sulfuras, Hand of Ragnaros":
                 _update_quality_and_update_sell_in_of_sulfuras(item)
             else:
-                _update_quality_and_update_sell_in_of_normal_items(item)
+                new_quality, new_sell_in = _calculate_new_quality_and_new_sell_in_of_normal_items(item)
+                item.quality = new_quality
+                item.sell_in = new_sell_in
 
 
 class Item:
@@ -60,7 +62,7 @@ def _update_quality_and_update_sell_in_of_sulfuras(item):
     item.quality = min(max(min_quality, item.quality + _quality_adjustment(item)), max_quality)
     item.sell_in = item.sell_in + sell_in_adjustment
 
-def _update_quality_and_update_sell_in_of_normal_items(item):
+def _calculate_new_quality_and_new_sell_in_of_normal_items(item):
     def _quality_adjustment(item):
         if item.sell_in < 1:
             return -2
@@ -69,5 +71,8 @@ def _update_quality_and_update_sell_in_of_normal_items(item):
     min_quality = 0
     max_quality = 50
     sell_in_adjustment = -1
-    item.quality = min(max(min_quality, item.quality + _quality_adjustment(item)), max_quality)
-    item.sell_in = item.sell_in + sell_in_adjustment
+    return (
+        min(max(min_quality, item.quality + _quality_adjustment(item)), max_quality),
+        item.sell_in + sell_in_adjustment
+    )
+
