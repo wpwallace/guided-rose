@@ -22,8 +22,7 @@ class Item:
 def _update_quality_and_update_sell_in_of_aged_brie(item):
     if item.quality < 50:
         item.quality = item.quality + 1
-    if item.name != "Sulfuras, Hand of Ragnaros":
-        item.sell_in = item.sell_in - 1
+    item.sell_in = item.sell_in - 1
     if item.sell_in < 0:
         if item.quality < 50:
             item.quality = item.quality + 1
