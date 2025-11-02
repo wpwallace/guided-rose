@@ -31,8 +31,9 @@ def _update_quality_and_update_sell_in_of_aged_brie(item):
             return 1
     min_quality = 0
     max_quality = 50
+    sell_in_adjustment = -1
     item.quality = min(max(min_quality, item.quality + _quality_adjustment(item)), max_quality)
-    item.sell_in = item.sell_in - 1
+    item.sell_in = item.sell_in + sell_in_adjustment
 
 def _update_quality_and_update_sell_in_of_backstage_passes(item):
     def _quality_adjustment(item):
@@ -46,16 +47,18 @@ def _update_quality_and_update_sell_in_of_backstage_passes(item):
             return -item.quality
     min_quality = 0
     max_quality = 50
+    sell_in_adjustment = -1
     item.quality = min(max(min_quality, item.quality + _quality_adjustment(item)), max_quality)
-    item.sell_in = item.sell_in - 1
+    item.sell_in = item.sell_in + sell_in_adjustment
 
 def _update_quality_and_update_sell_in_of_sulfuras(item):
     def _quality_adjustment(item):
         return 0
     min_quality = 80
     max_quality = 80
+    sell_in_adjustment = 0
     item.quality = min(max(min_quality, item.quality + _quality_adjustment(item)), max_quality)
-    item.sell_in = item.sell_in - 0
+    item.sell_in = item.sell_in + sell_in_adjustment
 
 def _update_quality_and_update_sell_in_of_normal_items(item):
     def _quality_adjustment(item):
@@ -65,5 +68,6 @@ def _update_quality_and_update_sell_in_of_normal_items(item):
             return -1
     min_quality = 0
     max_quality = 50
+    sell_in_adjustment = -1
     item.quality = min(max(min_quality, item.quality + _quality_adjustment(item)), max_quality)
-    item.sell_in = item.sell_in - 1
+    item.sell_in = item.sell_in + sell_in_adjustment
