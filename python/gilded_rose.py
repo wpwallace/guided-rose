@@ -51,11 +51,12 @@ def _update_quality_and_update_sell_in_of_sulfuras(item):
     pass
 
 def _update_quality_and_update_sell_in_of_normal_items(item):
+    def _quality_adjustment(item):
+        if item.sell_in < 1:
+            return -2
+        else:
+            return -1
     min_quality = 0
     max_quality = 50
-    if item.sell_in < 1:
-        quality_adjustment = -2
-    else:
-        quality_adjustment = -1
-    item.quality = min(max(min_quality, item.quality + quality_adjustment), max_quality)
+    item.quality = min(max(min_quality, item.quality + _quality_adjustment(item)), max_quality)
     item.sell_in = item.sell_in - 1
